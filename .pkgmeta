@@ -3,6 +3,7 @@ package-as: ChannelKeeper
 ignore:
   - tests
   - tools
+  - Screenshots
   - Media/Logo.png
   - README.md
   - CHANGELOG.md

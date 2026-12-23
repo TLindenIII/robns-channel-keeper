@@ -4,6 +4,12 @@
 
 Robn's Channel Keeper is a WoW Forever (interface 16001) addon that remembers the numbered chat channels you prefer across characters, logins and zone changes.
 
+## Screenshot
+
+![Channel Keeper showing saved channel order, current channel numbers, automatic restoration, and membership controls](Screenshots/channel-manager.png)
+
+Keep your preferred channel numbers in order and manage membership from one window.
+
 ## Getting started
 
 Extract the release ZIP so that the `ChannelKeeper` folder is inside `World of Warcraft/_forever_/Interface/AddOns`. Enable it in the game's addon list, then select **Options > AddOns > Robn's Channel Keeper > Open Channel Keeper**, choose its icon in the addon compartment, or type `/channelkeeper` or `/chkeep` to open the manager.
