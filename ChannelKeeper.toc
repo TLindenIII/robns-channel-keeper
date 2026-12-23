@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Robn's Channel Keeper
+## Notes: Keep your chat channel numbers in order across zone changes and logins.
+## Author: Robn
+## Version: 1.1.1
+## X-License: MIT
+## IconTexture: Interface\AddOns\ChannelKeeper\Media\Logo
+## AddonCompartmentFunc: ChannelKeeper_Toggle
+## SavedVariables: ChannelKeeperDB
+
+Core.lua
+UI.lua

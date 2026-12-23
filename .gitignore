@@ -1,0 +1,9 @@
+.release/
+.build/
+*.zip
+*.env
+*.tmp
+__pycache__/
+*.pyc
+SavedVariables/
+HANDOFF.md
