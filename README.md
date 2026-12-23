@@ -33,8 +33,22 @@ ChannelKeeper uses the game's `GetChannelList`, `C_ChatInfo.GetChannelInfoFromId
 
 Run `tests/smoke.lua` from the addon directory with Lua 5.1. The test simulates channel changes, availability, failed swaps, membership commands and in-game window construction.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history. The release archive contains the addon TOC, Lua files, in-game logo and license. `.pkgmeta` configures the BigWigs packager for future releases.
+See [CHANGELOG.md](CHANGELOG.md) for release history. The release archive contains the addon TOC, Lua files, in-game logo and license. The versioned release workflow builds the install ZIP.
 
 ## License
 
 Robn's Channel Keeper is released under the [MIT License](LICENSE). World of Warcraft is a trademark of Blizzard Entertainment.
+
+## Releasing updates
+
+Update the TOC `Version` and add a matching new section at the top of `CHANGELOG.md`. Commit and push the changes to `main`, then create and push an annotated `vX.Y.Z` tag using the same version. For example, for a new version `X.Y.Z`:
+
+```sh
+git push origin main
+git tag -a vX.Y.Z -m "Release X.Y.Z"
+git push origin vX.Y.Z
+```
+
+The [Build and release workflow](https://github.com/TLindenIII/robns-channel-keeper/actions) packages the TOC-listed files and `tools/release-files.txt`, then runs the Lua 5.1 smoke tests against the extracted ZIP. A matching version tag publishes that validated ZIP to GitHub Releases and the CurseForge project identified in the TOC. CurseForge receives the same archive, current changelog and exact Forever game version from the TOC, with automatic publication upon moderator approval. Pushes to `main` build and test. A manual workflow run on `main` also verifies the CurseForge API connection.
+
+The repository needs an Actions secret named `CF_API_TOKEN`. If an upload fails after a CurseForge attempt has been recorded, check the author dashboard before rerunning. The release includes `curseforge-upload.json` with the accepted CurseForge file ID when successful. If a pending `curseforge-attempt.json` exists with no receipt, confirm whether CurseForge received the file before removing the pending marker and retrying.

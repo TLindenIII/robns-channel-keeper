@@ -4,6 +4,7 @@
 ## Author: Robn
 ## Version: 1.1.1
 ## X-License: MIT
+## X-Curse-Project-ID: 1896540
 ## IconTexture: Interface\AddOns\ChannelKeeper\Media\Logo
 ## AddonCompartmentFunc: ChannelKeeper_Toggle
 ## SavedVariables: ChannelKeeperDB
